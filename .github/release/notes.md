@@ -11,6 +11,8 @@
 | Linux, Intel or AMD (x86-64) | `local-ai-helper-VERSION-linux-amd64.tar.gz` |
 | Linux, ARM (ARM64) | `local-ai-helper-VERSION-linux-arm64.tar.gz` |
 
+The files are in **Assets** below. Other versions: [all releases](https://github.com/yu-ken0207/local-ai-helper/releases).
+
 macOS is not supported yet.
 
 **How to start**
@@ -37,6 +39,8 @@ Check a download: `sha256sum -c SHA256SUMS.txt --ignore-missing` (Linux) or `Get
 | Windows 10／11（64 位元） | `local-ai-helper-VERSION-windows-amd64.zip` |
 | Linux，Intel 或 AMD（x86-64） | `local-ai-helper-VERSION-linux-amd64.tar.gz` |
 | Linux，ARM（ARM64） | `local-ai-helper-VERSION-linux-arm64.tar.gz` |
+
+檔案在下方的 **Assets**。其他版本：[所有版本](https://github.com/yu-ken0207/local-ai-helper/releases)。
 
 還不支援 macOS。
 
