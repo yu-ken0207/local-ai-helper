@@ -6,22 +6,27 @@
 
 裝在家裡電腦上的小程式，讓全家人的手機透過 Local AI App（[local-chat](https://github.com/yu-ken0207/local-chat)）使用這台電腦上的 AI 模型，不用付費訂閱雲端服務。支援 Windows 與 Linux。
 
+<p>
+  <img src="docs/images/admin-main-zh.png" width="49%" alt="管理頁：已配對一支手機，Ollama 運作中">
+  <img src="docs/images/admin-pair-zh.png" width="49%" alt="配對新手機：掃 QR code 或輸入 6 位數配對碼">
+</p>
+
 ## 怎麼開始
 
-目前沒有提供編譯好的執行檔（還沒有程式碼簽章，防毒軟體可能誤判），需要自己編譯：
-
-1. 裝 [Go](https://go.dev/dl/)（版本見 `go.mod`）
-2. 下載並執行：
-   ```bash
-   git clone https://github.com/yu-ken0207/local-ai-helper.git
-   cd local-ai-helper
-   go run ./cmd/local-ai-helper
-   ```
-   也可以用 `scripts/build.sh` 編譯出 Windows 與 Linux 的執行檔（放在 `dist/`），之後點兩下就能打開。
+1. 到 [Releases](https://github.com/yu-ken0207/local-ai-helper/releases) 下載符合電腦的檔案：Windows（64 位元）、Linux x86-64、Linux ARM64。還不支援 macOS。
+2. 解壓縮到一個會一直留著的資料夾，Windows 點兩下 `local-ai-helper.exe`，Linux 執行 `./local-ai-helper`。檔案沒有程式碼簽章：Windows 可能顯示「Windows 已保護您的電腦」（按「其他資訊」再按「仍要執行」），有些防毒軟體也可能誤判。
 3. 瀏覽器會打開管理頁（`http://127.0.0.1:11481`）。電腦上還沒有 Ollama 的話，按「安裝 Ollama」。
 4. 在管理頁按「配對新手機」，手機打開 [Local AI](https://github.com/yu-ken0207/local-chat) 掃畫面上的 QR code。手機和電腦要在同一個 Wi-Fi，或兩邊都開 Tailscale。
 
-沒有桌面的 Linux：`go run ./cmd/local-ai-helper --no-browser --no-tray`，管理頁可以透過 SSH 通道轉送 11481 埠來開。
+沒有桌面的 Linux：`./local-ai-helper --no-browser --no-tray`，管理頁可以透過 SSH 通道轉送 11481 埠來開。
+
+想自己編譯的話，裝好 [Go](https://go.dev/dl/)（版本見 `go.mod`）後：
+
+```bash
+git clone https://github.com/yu-ken0207/local-ai-helper.git
+cd local-ai-helper
+go run ./cmd/local-ai-helper
+```
 
 ## 使用方式
 
@@ -73,10 +78,13 @@
 ```bash
 go test ./...
 scripts/build.sh          # dist/ 下產生 windows-amd64.exe、linux-amd64、linux-arm64
+scripts/package.sh        # 編譯並打包 Release 下載檔（.zip、.tar.gz、SHA256SUMS.txt）到 dist/release/
 ./dist/local-ai-helper-linux-arm64 --no-browser --no-tray --config-dir /tmp/x   # 沒有桌面時
 # 測一鍵安裝又不想真的下載：LOCAL_AI_HELPER_OLLAMA_RELEASES 指到假的發佈頁（要有 /latest/download/sha256sum.txt 與壓縮檔），
 # XDG_DATA_HOME 換掉安裝位置、PATH 拿掉 ollama
 ```
+
+發版：推送 `v` 開頭的標籤，GitHub Actions 會先在 Linux、Windows 跑測試，通過後編譯、打包並建立 Release（`.github/workflows/release.yml`，說明文字在 `.github/release/`）。標籤有「-」的（例如 `v0.6.0-beta.1`）標成預先發行版。
 
 ```
 cmd/local-ai-helper/   進入點：只開一個、開管理頁、系統匣、結束
@@ -106,6 +114,7 @@ internal/tray/         系統匣圖示
 | 7 | 開機自動啟動、使用中不睡眠、防火牆 | 完成（Linux 實機測試：開機啟動檔建立與關掉、ufw 偵測與放行指令、聊天時擋睡眠在非桌面登入下被拒並正確說明；管理頁截圖確認。Windows 待測試機） |
 | 8 | App：連不到時說得更準、第一次載入的等待說明 | 完成（local-chat 階段 J） |
 | 9 | 手機上動手做事 K1：轉送與翻譯工具、標出會叫工具的模型（設計見 local-chat `docs/設計_手機上動手做事.md`） | 完成（假引擎測試；Linux 實機測試 Ollama gemma4:12b 叫工具） |
+| 10 | README 截圖、GitHub Release 下載檔（打標籤自動編譯上傳） | 完成（截圖用範例電腦名稱與位址拍；Windows 版還沒實機測試，先標成預先發行版） |
 
 ## 已知問題
 

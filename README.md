@@ -6,6 +6,11 @@
 
 A small desktop program that lets every phone at home use the AI models on one computer, through the [Local AI](https://github.com/yu-ken0207/local-chat) iPhone app. No cloud and nothing to pay for. Windows and Linux.
 
+<p>
+  <img src="docs/images/admin-main-en.png" width="49%" alt="Admin page with one paired phone and Ollama running">
+  <img src="docs/images/admin-pair-en.png" width="49%" alt="Pairing a new phone with a QR code or a 6-digit code">
+</p>
+
 ## What it does
 
 - **Pairing**: a phone pairs by scanning a QR code (or entering a 6-digit code). Each phone gets its own token, and the helper stores only a hash of it.
@@ -18,20 +23,20 @@ A small desktop program that lets every phone at home use the AI models on one c
 
 ## Getting started
 
-There are no prebuilt binaries yet: they are not code-signed, and antivirus software may flag them. Build it yourself:
-
-1. Install [Go](https://go.dev/dl/) (version in `go.mod`).
-2. Download and run:
-   ```bash
-   git clone https://github.com/yu-ken0207/local-ai-helper.git
-   cd local-ai-helper
-   go run ./cmd/local-ai-helper
-   ```
-   Or run `scripts/build.sh` to build Windows and Linux binaries into `dist/`, then double-click to open.
+1. Download the file for your computer from [Releases](https://github.com/yu-ken0207/local-ai-helper/releases): Windows (64-bit), Linux x86-64, or Linux ARM64. macOS is not supported yet.
+2. Unzip it into a folder you will keep, then double-click `local-ai-helper.exe` (Windows) or run `./local-ai-helper` (Linux). The files are not code-signed: Windows may show "Windows protected your PC" (click **More info**, then **Run anyway**), and some antivirus software may flag them.
 3. The admin page opens in your browser (`http://127.0.0.1:11481`). If the computer has no Ollama yet, click **Install Ollama**.
 4. Click **Pair a New Phone** and scan the QR code with the [Local AI](https://github.com/yu-ken0207/local-chat) app. The phone and the computer need to be on the same Wi-Fi, or both on Tailscale.
 
-Linux without a desktop: `go run ./cmd/local-ai-helper --no-browser --no-tray`, and open the admin page through an SSH tunnel to port 11481.
+Linux without a desktop: `./local-ai-helper --no-browser --no-tray`, and open the admin page through an SSH tunnel to port 11481.
+
+To build it yourself instead, install [Go](https://go.dev/dl/) (version in `go.mod`), then:
+
+```bash
+git clone https://github.com/yu-ken0207/local-ai-helper.git
+cd local-ai-helper
+go run ./cmd/local-ai-helper
+```
 
 ## Security
 
@@ -64,6 +69,7 @@ The helper speaks the Ollama API to phones, plus a few endpoints of its own. Err
 ```bash
 go test ./...
 scripts/build.sh          # builds windows-amd64.exe, linux-amd64, linux-arm64 into dist/
+scripts/package.sh        # builds and packs the release files (.zip, .tar.gz, SHA256SUMS.txt) into dist/release/
 ./dist/local-ai-helper-linux-arm64 --no-browser --no-tray --config-dir /tmp/x   # without a desktop
 # To test the Ollama installer without a real download: point LOCAL_AI_HELPER_OLLAMA_RELEASES at a fake
 # release page (with /latest/download/sha256sum.txt and the archive), change XDG_DATA_HOME, and remove ollama from PATH
@@ -83,6 +89,8 @@ internal/netinfo/      addresses a phone can reach (skips Docker, WSL, and other
 internal/platform/     browser, interface language, desktop detection, child processes, disk space, data folders
 internal/tray/         tray icon
 ```
+
+Releases: pushing a tag that starts with `v` runs the tests on Linux and Windows, then GitHub Actions builds the files and publishes a release (`.github/workflows/release.yml`; the notes come from `.github/release/`). Tags with a `-`, such as `v0.6.0-beta.1`, are marked as pre-releases.
 
 The development log is in the [Chinese README](README.zh-TW.md).
 
