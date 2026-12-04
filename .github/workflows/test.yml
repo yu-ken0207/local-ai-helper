@@ -23,6 +23,6 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test ./...
-      - name: 編出 Windows 與 Linux 的執行檔
+      - name: 編出 Windows 與 Linux 的執行檔並打包
         if: runner.os == 'Linux'
-        run: scripts/build.sh
+        run: scripts/package.sh
