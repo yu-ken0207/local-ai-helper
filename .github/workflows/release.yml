@@ -1,0 +1,57 @@
+name: Release
+
+# 推送 v 開頭的標籤時：先在 Linux、Windows 跑測試，通過後編譯打包並建立 Release。
+# 標籤有「-」（例如 v0.6.0-beta.1）的標成預先發行版，說明最上面加 prerelease.md。
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test ./...
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: 編譯並打包
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: scripts/package.sh
+      - name: 建立 Release 並上傳下載檔
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          notes="$RUNNER_TEMP/notes.md"
+          : > "$notes"
+          flags=()
+          if [[ "$TAG" == *-* ]]; then
+            flags+=(--prerelease)
+            cat .github/release/prerelease.md >> "$notes"
+          fi
+          sed "s/VERSION/$TAG/g" .github/release/notes.md >> "$notes"
+          gh release create "$TAG" dist/release/* --verify-tag --title "$TAG" \
+            --notes "$(cat "$notes")" --generate-notes "${flags[@]}"
