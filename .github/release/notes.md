@@ -1,3 +1,8 @@
+<p>
+  <img src="https://raw.githubusercontent.com/yu-ken0207/local-ai-helper/main/docs/images/admin-main-en.png" height="300" alt="Admin page with one paired phone and Ollama running">
+  <img src="https://raw.githubusercontent.com/yu-ken0207/local-ai-helper/main/docs/images/admin-pair-en.png" height="300" alt="Pairing a new phone with a QR code or a 6-digit code">
+</p>
+
 ## Downloads
 
 | Computer | File |
@@ -19,6 +24,11 @@ macOS is not supported yet.
 Check a download: `sha256sum -c SHA256SUMS.txt --ignore-missing` (Linux) or `Get-FileHash <file>` (Windows PowerShell), and compare with `SHA256SUMS.txt`.
 
 ---
+
+<p>
+  <img src="https://raw.githubusercontent.com/yu-ken0207/local-ai-helper/main/docs/images/admin-main-zh.png" height="300" alt="管理頁：已配對一支手機，Ollama 運作中">
+  <img src="https://raw.githubusercontent.com/yu-ken0207/local-ai-helper/main/docs/images/admin-pair-zh.png" height="300" alt="配對新手機：掃 QR code 或輸入 6 位數配對碼">
+</p>
 
 ## 下載
 
