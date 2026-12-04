@@ -2,7 +2,7 @@
 
 [English](README.md) | **繁體中文**
 
-[![Tests](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml/badge.svg)](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Tests](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml/badge.svg)](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![下載](https://img.shields.io/github/v/release/yu-ken0207/local-ai-helper?include_prereleases&label=%E4%B8%8B%E8%BC%89)](https://github.com/yu-ken0207/local-ai-helper/releases)
 
 裝在家裡電腦上的小程式，讓全家人的手機透過 Local AI App（[local-chat](https://github.com/yu-ken0207/local-chat)）使用這台電腦上的 AI 模型，不用付費訂閱雲端服務。支援 Windows 與 Linux。
 
