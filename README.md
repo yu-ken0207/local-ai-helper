@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-[![Tests](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml/badge.svg)](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Tests](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml/badge.svg)](https://github.com/yu-ken0207/local-ai-helper/actions/workflows/test.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![download](https://img.shields.io/github/v/release/yu-ken0207/local-ai-helper?include_prereleases&label=download)](https://github.com/yu-ken0207/local-ai-helper/releases)
 
 A small desktop program that lets every phone at home use the AI models on one computer, through the [Local AI](https://github.com/yu-ken0207/local-chat) iPhone app. No cloud and nothing to pay for. Windows and Linux.
 
